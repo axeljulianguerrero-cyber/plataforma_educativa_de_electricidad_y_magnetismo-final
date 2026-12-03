@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectromagLab — Electricidad y Magnetismo (Ingeniería Industrial)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    .panel {
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-full flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- ENCABEZADO Y NAVEGACIÓN -->
+  <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="p-2 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl text-slate-950 shadow-lg shadow-cyan-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+            ElectromagLab <span class="text-xs px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 ml-1 font-mono">Ing. Industrial</span>
+          </h1>
+          <p class="text-xs text-slate-400">Electricidad y Magnetismo • Rigor Metrológico SI & Modelos Físicos Autoconsistentes</p>
+        </div>
+      </div>
+
+      <!-- Navegación por pestañas -->
+      <nav class="flex flex-wrap gap-1.5" aria-label="Módulos del laboratorio">
+        <button data-tab="mod1" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+          <span>⚡</span> M1: Corriente
+        </button>
+        <button data-tab="mod2" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+          <span>🌡️</span> M2: Resistividad
+        </button>
+        <button data-tab="mod3" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+          <span>🧲</span> M3: Magnetismo
+        </button>
+        <button data-tab="db" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+          <span>📊</span> Base Materiales
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- ==================== MÓDULO 1: CORRIENTE ELÉCTRICA ==================== -->
+    <section id="tab-mod1" class="tab-content space-y-6">
+      <div class="panel p-5 rounded-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">Módulo 1</span>
+            <h2 class="text-xl font-bold text-white">Corriente Eléctrica, Transporte Microscópico y Potencia</h2>
+          </div>
+          <span class="text-xs bg-slate-800 text-cyan-300 px-3 py-1 rounded-full border border-slate-700 font-mono">
+            SI: R = ρ·(L/A) [Ω] • E = V/L ≡ ρ·J [V/m] • v_d = I/(n·q·A)
+          </span>
+        </div>
+        <p class="text-sm text-slate-300 mt-2">
+          Modelado acoplado entre magnitudes macroscópicas y microscópicas: al derivar <i>R = ρ·(L/A)</i> directamente de la geometría y resistividad del tramo, se garantiza la identidad física exacta entre el gradiente de potencial <i>E = V/L</i> y la ley de Ohm microscópica <i>E = ρ·J</i>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Canvas Simulador de Flujo -->
+        <div class="lg:col-span-7 panel p-5 rounded-2xl space-y-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-slate-200 text-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Simulación: Movimiento de Portadores y Campo E
+              </h3>
+              <span id="sim-j-readout" class="font-mono text-xs text-cyan-300 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">
+                J = 1.60 × 10⁶ A/m²
+              </span>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+              <canvas id="canvas-drift" width="600" height="200" class="w-full h-48 block"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
+            <div class="space-y-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1">
+                  <span>Intensidad de Corriente (<i>I</i>):</span>
+                  <span id="slider-i-val" class="font-mono text-cyan-400">4.0 A</span>
+                </div>
+                <input id="sim-i" type="range" min="0.5" max="20" step="0.5" value="4.0" class="w-full accent-cyan-500" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1">
+                  <span>Sección Transversal (<i>A</i>):</span>
+                  <span id="slider-a-val" class="font-mono text-cyan-400">2.5 mm²</span>
+                </div>
+                <input id="sim-a-mm2" type="range" min="0.5" max="10" step="0.5" value="2.5" class="w-full accent-cyan-500" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1">
+                  <span>Densidad de Portadores (<i>n</i>):</span>
+                  <span id="slider-n-val" class="font-mono text-cyan-400">8.50 × 10²⁸ m⁻³</span>
+                </div>
+                <input id="sim-n" type="range" min="1e27" max="1e29" step="1e27" value="8.5e28" class="w-full accent-cyan-500" />
+              </div>
+            </div>
+
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-2">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-amber-400 inline-block shadow-sm shadow-amber-400"></span>
+                  <span class="text-slate-300 text-xs">Corriente Convencional (<i>I</i>: + → −)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-cyan-400 inline-block shadow-sm shadow-cyan-400"></span>
+                  <span class="text-slate-300 text-xs">Flujo de Electrones (<i>e⁻</i>: − → +)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-slate-700 inline-block border border-slate-500"></span>
+                  <span class="text-slate-400 text-xs">Iones de la red cristalina</span>
+                </div>
+              </div>
+              <div id="sim-vd-readout" class="font-mono text-[11px] text-emerald-300 bg-slate-900/90 px-2.5 py-1.5 rounded border border-slate-800">
+                v_d = 1.18 × 10⁻⁴ m/s (0.118 mm/s)
+              </div>
+              <p class="text-[11px] text-amber-300/90 bg-amber-950/30 p-2 rounded border border-amber-800/50">
+                <b>Escala Visual Didáctica (~3500×):</b> La velocidad real <i>v<sub>d</sub> = I / (n·q·A)</i> es ~0.1 mm/s; en pantalla se amplifica ~3500× para hacer visible el arrastre neto sobre la agitación térmica.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculadora Industrial Acoplada -->
+        <div class="lg:col-span-5 panel p-5 rounded-2xl flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="font-semibold text-slate-200 text-sm mb-3 flex items-center gap-2">
+              <span>🧮</span> Calculadora Acoplada (Geometría ↔ Microscópica)
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <label class="col-span-2 space-y-1">
+                <span class="text-slate-400">Material de Referencia (o ajuste manual abajo):</span>
+                <select id="mod1-mat" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none"></select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Voltaje <i>V</i> (V):</span>
+                <input id="calc-v" type="number" step="any" value="12" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Longitud <i>L</i> (m):</span>
+                <input id="calc-l" type="number" step="any" value="100" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Resistividad <i>ρ</i> (Ω·m):</span>
+                <input id="calc-rho" type="number" step="any" value="1.68e-8" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Tiempo <i>t</i> (s):</span>
+                <input id="calc-t" type="number" step="any" value="3600" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Densidad portadores <i>n</i> (m⁻³):</span>
+                <input id="calc-n" type="number" step="any" value="8.5e28" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Área <i>A</i>:</span>
+                <input id="calc-a-val" type="number" step="any" value="2.5" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none" />
+              </label>
+              <label class="col-span-2 space-y-1">
+                <span class="text-slate-400">Unidad de Área:</span>
+                <select id="calc-a-unit" class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-cyan-500 focus:outline-none">
+                  <option value="mm2" selected>mm² (×10⁻⁶ m²)</option>
+                  <option value="cm2">cm² (×10⁻⁴ m²)</option>
+                  <option value="m2">m² (SI base)</option>
+                </select>
+              </label>
+            </div>
+
+            <button id="btn-calc-mod1" class="w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-medium text-xs shadow-lg shadow-blue-500/25 transition">
+              Calcular Variables & Verificar Consistencia SI
+            </button>
+          </div>
+
+          <div id="calc-mod1-error" class="hidden text-xs p-3 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-200"></div>
+          <div id="calc-mod1-warning" class="hidden text-xs p-3 rounded-xl bg-amber-950/80 border border-amber-800 text-amber-200"></div>
+          <div id="calc-mod1-output" class="text-xs font-mono bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-1.5 text-slate-200"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 2: RESISTIVIDAD Y TEMPERATURA ==================== -->
+    <section id="tab-mod2" class="tab-content hidden space-y-6">
+      <div class="panel p-5 rounded-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Módulo 2</span>
+            <h2 class="text-xl font-bold text-white">Resistividad, Conductividad y Dependencia Térmica</h2>
+          </div>
+          <span class="text-xs bg-slate-800 text-emerald-300 px-3 py-1 rounded-full border border-slate-700 font-mono">
+            Matthiessen (RRR) • α(T₀) Recalculado • Banda Prohibida E_g
+          </span>
+        </div>
+        <p class="text-sm text-slate-300 mt-2">
+          Modelado térmico riguroso por clase de sólido: <b>Regla de Matthiessen</b> con resistividad residual (<i>RRR</i>) e invariancia de escala térmica <i>α(T₀) = α₂₀ / [1 + α₂₀(T₀ − 20)]</i> en metales, activación térmica por <b>banda prohibida <i>E<sub>g</sub></i></b> en semiconductores intrínsecos, y régimen dieléctrico en aislantes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Calculadora Geométrica y Térmica -->
+        <div class="lg:col-span-6 panel p-5 rounded-2xl space-y-4">
+          <h3 class="font-semibold text-slate-200 text-sm flex items-center gap-2">
+            <span>📐</span> Calculadora Geométrica y Térmica
+          </h3>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <label class="col-span-2 sm:col-span-3 space-y-1">
+              <span class="text-slate-400">Seleccionar Material de Referencia:</span>
+              <select id="mod2-mat" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-emerald-500 focus:outline-none"></select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Longitud <i>L</i> (m):</span>
+              <input id="mod2-l" type="number" step="any" value="25" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-emerald-500 focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Sección <i>A</i> (mm²):</span>
+              <input id="mod2-a-mm2" type="number" step="any" value="4.0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-emerald-500 focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Temp. Ref <i>T₀</i> (°C):</span>
+              <input id="mod2-t0" type="number" step="any" value="20" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:border-emerald-500 focus:outline-none" />
+            </label>
+            <label class="col-span-2 sm:col-span-3 space-y-1">
+              <div class="flex justify-between text-slate-300">
+                <span>Temperatura Operativa (<i>T</i>):</span>
+                <span id="mod2-t-val" class="font-mono text-emerald-400">85.0 °C (358.2 K)</span>
+              </div>
+              <input id="mod2-t" type="range" min="-273.15" max="900" step="5" value="85" class="w-full accent-emerald-500" />
+            </label>
+          </div>
+
+          <div id="mod2-error" class="hidden text-xs p-3 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-200"></div>
+          <div id="mod2-warning" class="hidden text-xs p-3 rounded-xl bg-amber-950/80 border border-amber-800 text-amber-200"></div>
+          <div id="mod2-info" class="hidden text-xs p-3 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300"></div>
+          <div id="mod2-output" class="text-xs font-mono bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2 text-slate-200"></div>
+        </div>
+
+        <!-- Gráfica R(T) con Chart.js -->
+        <div class="lg:col-span-6 panel p-5 rounded-2xl space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-semibold text-slate-200 text-sm flex items-center gap-2">
+              <span>📈</span> Curva de Resistencia vs. Temperatura (−273.15 °C a 900 °C)
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">
+              Visualización continua desde 0 K (meseta residual por impurezas) hasta 900 °C (incluyendo puntos de Curie en Acero al Silicio y Hierro Dulce).
+            </p>
+          </div>
+          <div class="h-64 bg-slate-950 p-2 rounded-xl border border-slate-800">
+            <canvas id="chart-temp"></canvas>
+          </div>
+          <div id="mod2-curie-note" class="text-[11px] text-slate-400 bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+            <b>Nota metrológica:</b> ΔT en °C equivale numéricamente a ΔT en Kelvin ([°C⁻¹] ≡ [K⁻¹]). Al cambiar <i>T₀</i>, el sistema recalcula <i>α(T₀)</i> para mantener la consistencia física de la pendiente.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 3: IMANES Y MAGNETISMO ==================== -->
+    <section id="tab-mod3" class="tab-content hidden space-y-6">
+      <div class="panel p-5 rounded-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider">Módulo 3</span>
+            <h2 class="text-xl font-bold text-white">Campos Magnéticos, Toroide, Histéresis y Ley de Curie-Weiss</h2>
+          </div>
+          <span class="text-xs bg-slate-800 text-purple-300 px-3 py-1 rounded-full border border-slate-700 font-mono">
+            μ₀ = 4π × 10⁻⁷ H/m • Toroide vs Imán Permanente • ∮ B dH [J/m³]
+          </span>
+        </div>
+        <p class="text-sm text-slate-300 mt-2">
+          Modelos desacoplados por topología magnética: <b>toroide devanado</b> (con variación radial <i>B(r) ∝ 1/r</i> y regularización crítica suave en <i>T ≈ T<sub>C</sub></i>), <b>imanes permanentes</b> (con factor desmagnetizante <i>N<sub>d</sub></i> y atenuación térmica <i>M(T)</i>) y <b>ciclo de histéresis B-H</b> acoplado al estado térmico del material.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Campo Vectorial, Toroide e Imán Permanente -->
+        <div class="lg:col-span-7 panel p-5 rounded-2xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-semibold text-slate-200 text-sm flex items-center gap-2">
+              <span>🧲</span> Simulador Vectorial y Circuito Magnético
+            </h3>
+            <select id="mod3-geom" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-purple-300 font-mono focus:outline-none">
+              <option value="toroide" selected>Toroide Devanado (Electroimán Confinado)</option>
+              <option value="barra">Imán de Barra (Imán Permanente)</option>
+              <option value="herradura">Imán en Herradura (Entrehierro)</option>
+            </select>
+          </div>
+
+          <!-- Controles específicos para Toroide -->
+          <div id="mod3-toroid-controls" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-slate-400">Espiras <i>N</i>:</span>
+              <input id="mod3-n" type="number" step="10" value="500" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Corriente <i>I</i> (A):</span>
+              <input id="mod3-i" type="number" step="0.5" value="1.5" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Radio medio <i>r</i> (m):</span>
+              <input id="mod3-r" type="number" step="0.01" value="0.15" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Espesor <i>a</i> (m):</span>
+              <input id="mod3-a-thick" type="number" step="0.005" value="0.02" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="col-span-2 sm:col-span-1 space-y-1">
+              <span class="text-slate-400">Permeab. <i>μᵣ</i>:</span>
+              <input id="mod3-mur" type="number" step="50" value="600" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+          </div>
+
+          <!-- Controles específicos para Imán Permanente (Barra / Herradura) -->
+          <div id="mod3-magnet-controls" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-slate-400">Remanencia <i>B<sub>r,0</sub></i> (T):</span>
+              <input id="mod3-br0" type="number" step="0.05" value="1.20" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Coercitiv. <i>H<sub>c,0</sub></i> (A/m):</span>
+              <input id="mod3-hc0" type="number" step="50" value="800" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Desmag. <i>N<sub>d</sub></i> (0–1):</span>
+              <input id="mod3-nd" type="number" step="0.05" min="0.01" max="0.99" value="0.33" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Magnetiz. <i>M₀</i> (kA/m):</span>
+              <input id="mod3-m0" type="text" readonly value="954.9" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 font-mono focus:outline-none" />
+            </label>
+          </div>
+
+          <!-- Controles Térmicos y Constante de Curie -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-slate-400">Temp. Material <i>T</i> (K):</span>
+              <input id="mod3-tk" type="number" step="10" value="293.15" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Temp. de Curie <i>T<sub>C</sub></i> (K):</span>
+              <input id="mod3-tc" type="number" step="10" value="1043" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-slate-400">Constante Curie <i>C</i> (K):</span>
+              <input id="mod3-curie-c" type="number" step="0.05" value="1.43" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+            </label>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+            <canvas id="canvas-field" width="600" height="180" class="w-full h-44 block"></canvas>
+          </div>
+
+          <div id="mod3-error" class="hidden text-xs p-3 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-200"></div>
+          <div id="mod3-warning" class="hidden text-xs p-3 rounded-xl bg-amber-950/80 border border-amber-800 text-amber-200"></div>
+          <div id="mod3-output" class="text-xs font-mono bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-1.5 text-slate-200"></div>
+        </div>
+
+        <!-- Ciclo de Histéresis B-H -->
+        <div class="lg:col-span-5 panel p-5 rounded-2xl space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-semibold text-slate-200 text-sm mb-2 flex items-center gap-2">
+              <span>🔄</span> Ciclo de Histéresis B-H (Acoplado a <i>T / T<sub>C</sub></i> y <i>μ<sub>r</sub></i>)
+            </h3>
+            <p class="text-xs text-slate-400 mb-3">
+              Incluye curva virgen, lazos cerrados (1000 pasos/rama) e integración trapezoidal de pérdidas. Si <i>T ≥ T<sub>C</sub></i> o <i>μ<sub>r</sub> ≤ 1.5</i>, colapsa a respuesta lineal sin histéresis.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+              <label class="space-y-1">
+                <span class="text-slate-400"><i>B<sub>sat,0</sub></i> (T):</span>
+                <input id="hyst-bsat" type="number" step="0.1" value="1.6" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Remanencia <i>B<sub>r,0</sub></i> (T):</span>
+                <input id="hyst-br" type="number" step="0.05" value="1.15" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Coercitividad <i>H<sub>c,0</sub></i> (A/m):</span>
+                <input id="hyst-hc" type="number" step="25" value="200" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-slate-400">Campo Máximo <i>H<sub>max</sub></i> (A/m):</span>
+                <input id="hyst-hmax" type="number" step="50" value="800" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none" />
+              </label>
+            </div>
+
+            <div id="hyst-error" class="hidden text-xs p-2.5 mb-2 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-200"></div>
+
+            <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+              <canvas id="canvas-hysteresis" width="500" height="220" class="w-full h-52 block"></canvas>
+            </div>
+          </div>
+
+          <div id="hyst-output" class="text-[11px] font-mono text-slate-300 bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BASE DE DATOS DE MATERIALES ==================== -->
+    <section id="tab-db" class="tab-content hidden space-y-4">
+      <div class="panel p-5 rounded-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span>📊</span> Base de Datos de Materiales Industriales
+            </h2>
+            <p class="text-xs text-slate-400">Propiedades estandarizadas a 20 °C (293.15 K) en el Sistema Internacional (SI) con parámetros de estado sólido y magnéticos</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="db-search" type="text" placeholder="Buscar material o uso..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500 w-40 sm:w-52" />
+            <select id="db-filter" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="all">Todas las Clasificaciones</option>
+              <option value="conductor">Conductores</option>
+              <option value="semiconductor">Semiconductores</option>
+              <option value="aislante">Aislantes</option>
+              <option value="ferromagnetico">Ferromagnéticos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-mono uppercase bg-slate-950">
+                <th class="py-3 px-3">Material</th>
+                <th class="py-3 px-3">Tipo</th>
+                <th class="py-3 px-3">Resistividad ρ₀ (Ω·m)</th>
+                <th class="py-3 px-3">Parámetro Térmico / E<sub>g</sub></th>
+                <th class="py-3 px-3">Permeabilidad μᵣ</th>
+                <th class="py-3 px-3">Magnéticos (T<sub>C</sub> / C / B<sub>sat</sub>)</th>
+                <th class="py-3 px-3">Aplicación & Rigidez Dieléctrica</th>
+                <th class="py-3 px-3 text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="db-tbody" class="divide-y divide-slate-800/80 font-mono text-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>Proyecto Integrador • Asignatura Electricidad y Magnetismo • Ingeniería Industrial</p>
+      <p class="font-mono text-slate-400">Validado en Unidades SI (m, A, V, Ω, T, H/m, eV, J/m³)</p>
+    </div>
+  </footer>
+
+  <!-- LÓGICA Y SIMULADORES JS -->
+  <script>
+    // ==================== 1. CONSTANTES FÍSICAS Y BASE DE DATOS ====================
+    const MU_0 = 4 * Math.PI * 1e-7;          // Permeabilidad del vacío [H/m]
+    const E_CHARGE = 1.602176634e-19;         // Carga elemental [C]
+    const K_BOLTZMANN_EV = 8.617333262e-5;    // Constante de Boltzmann [eV/K]
+    const ABS_ZERO_C = -273.15;               // Cero absoluto en °C
+    const T_REF_STD_C = 20.0;                 // Temperatura estándar de tabulación [°C]
+
+    const MATERIALS = [
+      {
+        name: "Cobre Recocido (Cu)",
+        type: "conductor",
+        rho: 1.68e-8,
+        alpha20: 0.00393,
+        rrr: 100,
+        eg: null,
+        mur: 0.999994,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 8.5e28,
+        use: "Devanados de motores, transformadores y barras de distribución"
+      },
+      {
+        name: "Aluminio Comercial (Al)",
+        type: "conductor",
+        rho: 2.82e-8,
+        alpha20: 0.00390,
+        rrr: 50,
+        eg: null,
+        mur: 1.000022,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 6.02e28,
+        use: "Líneas de transmisión aéreas de alta tensión (baja densidad)"
+      },
+      {
+        name: "Plata Pura (Ag)",
+        type: "conductor",
+        rho: 1.59e-8,
+        alpha20: 0.00380,
+        rrr: 150,
+        eg: null,
+        mur: 0.999974,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 5.86e28,
+        use: "Contactos eléctricos de alta precisión y radiofrecuencia"
+      },
+      {
+        name: "Oro Puro (Au)",
+        type: "conductor",
+        rho: 2.44e-8,
+        alpha20: 0.00340,
+        rrr: 120,
+        eg: null,
+        mur: 0.999966,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 5.90e28,
+        use: "Conectores microelectrónicos resistentes a la corrosión"
+      },
+      {
+        name: "Silicio Intrínseco (Si)",
+        type: "semiconductor",
+        rho: 6.40e2,
+        alpha20: -0.075,
+        rrr: null,
+        eg: 1.12,
+        mur: 1.0,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 1.5e16,
+        use: "Transistores IGBT, tiristores y celdas fotovoltaicas (ruptura dieléctrica ~3×10⁷ V/m)"
+      },
+      {
+        name: "Germanio (Ge)",
+        type: "semiconductor",
+        rho: 4.60e-1,
+        alpha20: -0.048,
+        rrr: null,
+        eg: 0.66,
+        mur: 1.0,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 2.4e19,
+        use: "Diodos de alta frecuencia y sensores infrarrojos (E_g = 0.66 eV)"
+      },
+      {
+        name: "Teflón (PTFE)",
+        type: "aislante",
+        rho: 1.00e16,
+        alpha20: 0.0,
+        rrr: null,
+        eg: 6.0,
+        mur: 1.0,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 1e4,
+        use: "Aislamiento dieléctrico alta temp. (rigidez dieléctrica ~60 kV/mm; degradación > 260 °C)"
+      },
+      {
+        name: "Vidrio Industrial",
+        type: "aislante",
+        rho: 1.00e12,
+        alpha20: 0.0,
+        rrr: null,
+        eg: 4.5,
+        mur: 1.0,
+        tc: null,
+        curieC: null,
+        hyst: null,
+        n: 1e6,
+        use: "Aisladores de soporte para subestaciones (rigidez dieléctrica ~10–40 kV/mm)"
+      },
+      {
+        name: "Hierro Dulce (Fe)",
+        type: "ferromagnetico",
+        rho: 9.71e-8,
+        alpha20: 0.00651,
+        rrr: 40,
+        eg: null,
+        mur: 4000,
+        tc: 1043,
+        curieC: 1.43,
+        hyst: { bSat: 2.15, br: 1.30, hc: 80 },
+        n: 8.5e28,
+        use: "Núcleos de electroimanes y relés industriales (B_sat = 2.15 T, H_c ≈ 80 A/m)"
+      },
+      {
+        name: "Acero al Silicio (3% Si)",
+        type: "ferromagnetico",
+        rho: 4.80e-7,
+        alpha20: 0.00200,
+        rrr: 15,
+        eg: null,
+        mur: 5000,
+        tc: 1015,
+        curieC: 1.35,
+        hyst: { bSat: 2.00, br: 1.25, hc: 40 },
+        n: 8.0e28,
+        use: "Laminaciones de transformadores y estatores (B_sat = 2.00 T, bajas pérdidas)"
+      }
+    ];
+
+    // Formateador Científico / Numérico Limpio
+    function formatSci(num, digits = 3) {
+      if (!Number.isFinite(num)) return String(num);
+      if (num === 0) return "0";
+      const abs = Math.abs(num);
+      if (abs >= 1e4 || abs < 1e-3) {
+        return num.toExponential(digits);
+      }
+      return Number(num.toFixed(digits)).toString();
+    }
+
+    // Normalización de Área a m²
+    function areaToM2(val, unit) {
+      if (unit === "mm2") return val * 1e-6;
+      if (unit === "cm2") return val * 1e-4;
+      return val;
+    }
+
+    // ==================== 2. CONTROL DE PESTAÑAS ====================
+    const tabs = document.querySelectorAll(".tab-btn");
+    const contents = document.querySelectorAll(".tab-content");
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        contents.forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== `tab-${target}`);
+        });
+
+        if (target === "mod1") initDriftCanvas();
+        if (target === "mod2") calcModule2();
+        if (target === "mod3") { drawFieldAndToroid(); drawHysteresis(); }
+      });
+    });
+
+    // ==================== 3. MÓDULO 1: CÁLCULOS ACOPLADOS Y SIMULADOR CANVAS ====================
+    const mod1MatSelect = document.getElementById("mod1-mat");
+    MATERIALS.forEach((m, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${m.name} — ρ = ${formatSci(m.rho)} Ω·m | n = ${formatSci(m.n)} m⁻³`;
+      mod1MatSelect.appendChild(opt);
+    });
+    const customOpt = document.createElement("option");
+    customOpt.value = "custom";
+    customOpt.textContent = "Personalizado (Ajuste manual de ρ y n)";
+    mod1MatSelect.appendChild(customOpt);
+
+    mod1MatSelect.addEventListener("change", () => {
+      if (mod1MatSelect.value !== "custom") {
+        const mat = MATERIALS[parseInt(mod1MatSelect.value, 10)];
+        if (mat) {
+          document.getElementById("calc-rho").value = String(mat.rho);
+          document.getElementById("calc-n").value = String(mat.n);
+        }
+      }
+      calcModule1();
+    });
+
+    ["calc-rho", "calc-n"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        mod1MatSelect.value = "custom";
+      });
+    });
+
+    function calcModule1() {
+      const V = parseFloat(document.getElementById("calc-v").value);
+      const L = parseFloat(document.getElementById("calc-l").value);
+      const rho = parseFloat(document.getElementById("calc-rho").value);
+      const t = parseFloat(document.getElementById("calc-t").value);
+      const nDens = parseFloat(document.getElementById("calc-n").value);
+      const aVal = parseFloat(document.getElementById("calc-a-val").value);
+      const aUnit = document.getElementById("calc-a-unit").value;
+
+      const errEl = document.getElementById("calc-mod1-error");
+      const warnEl = document.getElementById("calc-mod1-warning");
+      const outEl = document.getElementById("calc-mod1-output");
+
+      if ([V, L, rho, t, nDens, aVal].some((n) => Number.isNaN(n))) {
+        errEl.textContent = "Error de Entrada: Debe ingresar valores numéricos válidos.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (L <= 0) {
+        errEl.textContent = "Error Físico: La longitud del conductor (L) debe ser estrictamente mayor a 0 m.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (aVal <= 0) {
+        errEl.textContent = "Error Físico: El área de sección (A) debe ser estrictamente mayor a 0 m².";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (rho <= 0) {
+        errEl.textContent = "Error Físico: La resistividad (ρ) debe ser estrictamente mayor a 0 Ω·m.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (nDens <= 0) {
+        errEl.textContent = "Error Físico: La densidad de portadores (n) debe ser estrictamente mayor a 0 m⁻³.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (t < 0) {
+        errEl.textContent = "Error Físico: El tiempo (t) no puede ser negativo.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+
+      // Advertencia física si n no corresponde a un conductor metálico (modelo de gas de electrones libres)
+      if (nDens < 1e25 || rho > 1e-4) {
+        warnEl.innerHTML = `<b>Advertencia de Dominio (Gas de Electrones Libres):</b> La densidad ingresada (<i>n = ${formatSci(nDens)} m⁻³</i>) o resistividad (<i>ρ = ${formatSci(rho)} Ω·m</i>) corresponde a un <b>semiconductor o aislante</b>. La fórmula <i>v<sub>d</sub> = I / (n·q·A)</i> con portador único asume conducción metálica (<i>n ~ 10²⁸ m⁻³</i>); en semiconductores coexisten electrones y huecos con movilidades distintas, y en aislantes no aplica transporte de gas libre.`;
+        warnEl.classList.remove("hidden");
+      } else {
+        warnEl.classList.add("hidden");
+      }
+
+      const A_m2 = areaToM2(aVal, aUnit);
+      const R = rho * (L / A_m2);
+      const I = V / R;
+      const P = V * I;
+      const E_energy = P * t;
+      const J = I / A_m2;
+      const vDrift = I / (nDens * E_CHARGE * A_m2);
+      const E_field_micro = rho * J;
+      const E_field_macro = V / L;
+
+      outEl.innerHTML = `
+        <div class="text-cyan-400 font-semibold border-b border-slate-800 pb-1 mb-1">Resultados Autoconsistentes en Unidades SI:</div>
+        <div>• Área Normalizada: A = <b>${formatSci(A_m2)} m²</b></div>
+        <div>• Resistencia Acoplada: R = ρ·(L/A) = [${formatSci(rho)} Ω·m] × (${formatSci(L)} m / ${formatSci(A_m2)} m²) = <b>${formatSci(R)} Ω</b></div>
+        <div>• Intensidad (Ley de Ohm): I = V / R = [${formatSci(V)} V] / [${formatSci(R)} Ω] = <b>${formatSci(I)} A</b></div>
+        <div>• Potencia Disipada: P = V · I = <b>${formatSci(P)} W</b> (J/s)</div>
+        <div>• Energía en ${formatSci(t)} s: E = P · t = <b>${formatSci(E_energy)} J</b> (${formatSci(E_energy / 3.6e6, 4)} kWh)</div>
+        <div>• Densidad de Corriente: J = I / A = <b>${formatSci(J)} A/m²</b></div>
+        <div>• Velocidad de Deriva: v_d = I / (n·q·A) = <b>${formatSci(vDrift)} m/s</b> (${formatSci(vDrift * 1000)} mm/s)</div>
+        <div class="pt-1 border-t border-slate-800 text-emerald-300">
+          • Identidad Campo E: E = ρ·J = <b>${formatSci(E_field_micro)} V/m</b> ≡ V/L = <b>${formatSci(E_field_macro)} V/m</b>
+        </div>
+      `;
+    }
+
+    document.getElementById("btn-calc-mod1").addEventListener("click", calcModule1);
+
+    // ==================== SIMULADOR CANVAS DE DERIVA (CICLO DE VIDA ÚNICO RAF) ====================
+    let driftCanvas = null;
+    let driftCtx = null;
+    let driftRafStarted = false;
+    const electrons = Array.from({ length: 25 }, () => ({
+      x: Math.random() * 560,
+      y: 35 + Math.random() * 60
+    }));
+
+    const driftState = {
+      I: 4.0,
+      aMm2: 2.5,
+      nDens: 8.5e28,
+      vDrift: 0
+    };
+
+    function updateDriftStateFromInputs() {
+      const I = parseFloat(document.getElementById("sim-i").value) || 4.0;
+      const aMm2 = parseFloat(document.getElementById("sim-a-mm2").value) || 2.5;
+      const nDens = Math.max(1e20, parseFloat(document.getElementById("sim-n").value) || 8.5e28);
+
+      driftState.I = I;
+      driftState.aMm2 = aMm2;
+      driftState.nDens = nDens;
+
+      const A_m2 = aMm2 * 1e-6;
+      const J = I / A_m2;
+      const vDrift = I / (nDens * E_CHARGE * A_m2);
+      driftState.vDrift = vDrift;
+
+      document.getElementById("slider-i-val").textContent = `${I.toFixed(1)} A`;
+      document.getElementById("slider-a-val").textContent = `${aMm2.toFixed(1)} mm²`;
+      document.getElementById("slider-n-val").textContent = `${formatSci(nDens, 2)} m⁻³`;
+      document.getElementById("sim-j-readout").textContent = `J = ${formatSci(J)} A/m²`;
+      document.getElementById("sim-vd-readout").textContent = `v_d = ${formatSci(vDrift)} m/s (${formatSci(vDrift * 1000)} mm/s)`;
+    }
+
+    function initDriftCanvas() {
+      driftCanvas = document.getElementById("canvas-drift");
+      if (!driftCanvas) return;
+      driftCtx = driftCanvas.getContext("2d");
+
+      const rect = driftCanvas.parentElement.getBoundingClientRect();
+      driftCanvas.width = rect.width || 560;
+      driftCanvas.height = 190;
+    }
+
+    function driftRenderLoop() {
+      if (driftCtx && driftCanvas && driftCanvas.offsetParent !== null) {
+        driftCtx.clearRect(0, 0, driftCanvas.width, driftCanvas.height);
+        const w = driftCanvas.width;
+
+        // Tubo Conductor
+        driftCtx.fillStyle = "#0f172a";
+        driftCtx.fillRect(20, 25, w - 40, 110);
+        driftCtx.strokeStyle = "#334155";
+        driftCtx.lineWidth = 2;
+        driftCtx.strokeRect(20, 25, w - 40, 110);
+
+        // Red Cristalina (Iones)
+        const cols = 10, rows = 3;
+        for (let c = 1; c <= cols; c++) {
+          for (let r = 1; r <= rows; r++) {
+            const ix = (w - 40) * (c / (cols + 1)) + 20;
+            const iy = 25 + 110 * (r / (rows + 1));
+            driftCtx.beginPath();
+            driftCtx.arc(ix, iy, 7, 0, Math.PI * 2);
+            driftCtx.fillStyle = "#334155";
+            driftCtx.fill();
+            driftCtx.strokeStyle = "#475569";
+            driftCtx.stroke();
+          }
+        }
+
+        // Velocidad visual escalada (~3500x respecto a v_d en mm/s)
+        const speed = Math.min(Math.max(driftState.vDrift * 1000 * 3.5, 0.35), 8);
+
+        // Dibujar Electrones (Cian, movimiento a la izquierda)
+        electrons.forEach((e) => {
+          e.x -= speed;
+          e.y += (Math.random() - 0.5) * 0.8;
+          if (e.x < 25) e.x = w - 25;
+          if (e.y < 35) e.y = 35;
+          if (e.y > 125) e.y = 125;
+
+          driftCtx.beginPath();
+          driftCtx.arc(e.x, e.y, 4, 0, Math.PI * 2);
+          driftCtx.fillStyle = "#22d3ee";
+          driftCtx.fill();
+          driftCtx.shadowBlur = 6;
+          driftCtx.shadowColor = "#06b6d4";
+        });
+        driftCtx.shadowBlur = 0;
+
+        // Corriente Convencional (Flechas Ámbar a la derecha)
+        driftCtx.strokeStyle = "#fbbf24";
+        driftCtx.fillStyle = "#fbbf24";
+        driftCtx.lineWidth = 2;
+
+        for (let x = 60; x < w - 60; x += 120) {
+          driftCtx.beginPath();
+          driftCtx.moveTo(x, 155);
+          driftCtx.lineTo(x + 50, 155);
+          driftCtx.lineTo(x + 42, 150);
+          driftCtx.moveTo(x + 50, 155);
+          driftCtx.lineTo(x + 42, 160);
+          driftCtx.stroke();
+        }
+
+        driftCtx.font = "11px Inter, sans-serif";
+        driftCtx.fillText("Corriente Convencional I (+ → −)", 30, 175);
+        driftCtx.fillStyle = "#22d3ee";
+        driftCtx.fillText("Flujo Electrones e⁻ (− → +) [Escala ~3500×]", w - 245, 175);
+      }
+
+      requestAnimationFrame(driftRenderLoop);
+    }
+
+    ["sim-i", "sim-a-mm2", "sim-n"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateDriftStateFromInputs);
+    });
+
+    // ==================== 4. MÓDULO 2: RESISTIVIDAD Y TEMPERATURA ====================
+    const matSelect = document.getElementById("mod2-mat");
+    MATERIALS.forEach((m, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${m.name} (ρ₂₀ = ${formatSci(m.rho)} Ω·m)`;
+      matSelect.appendChild(opt);
+    });
+
+    let tempChart = null;
+    const CHART_TEMPS = [-273.15, -200, -100, -20, 0, 20, 100, 200, 300, 400, 500, 600, 700, 742, 770, 850, 900];
+
+    // Recálculo invariante del coeficiente térmico α(T0) a partir de α20 tabulado a 20 °C:
+    // Dado ρ(T) = ρ20 * [1 + α20 * (T - 20)], entonces α(T0) = α20 / [1 + α20 * (T0 - 20)]
+    function getEffectiveAlphaAtT0(alpha20, T0) {
+      const denom = 1 + alpha20 * (T0 - T_REF_STD_C);
+      if (denom <= 0.05) return alpha20; // Protección cerca de extrapolación criogénica extrema
+      return alpha20 / denom;
+    }
+
+    function computeResistanceAtTemp(mat, R20, tC) {
+      const tK = tC + 273.15;
+      const t20K = T_REF_STD_C + 273.15;
+
+      if (mat.type === "semiconductor") {
+        // Modelo intrínseco activado por banda prohibida E_g [eV]:
+        // R(T) = R20 * (T20 / T)^(3/2) * exp[(E_g / (2 * k_B)) * (1/T - 1/T20)]
+        // Acotamos T >= 50 K para representar el límite inferior antes del congelamiento de portadores y evitar desbordamiento
+        const effTK = Math.max(50, tK);
+        const eg = mat.eg || 1.12;
+        const exponent = (eg / (2 * K_BOLTZMANN_EV)) * (1 / effTK - 1 / t20K);
+        const clampedExp = Math.min(80, Math.max(-80, exponent));
+        return R20 * Math.pow(t20K / effTK, 1.5) * Math.exp(clampedExp);
+      }
+
+      if (mat.type === "aislante") {
+        // Aislantes: resistencia dieléctrica dominante en el rango operativo
+        return R20;
+      }
+
+      // Conductores y aleaciones metálicas: Regla de Matthiessen R(T) = R_res + R_fonón(T)
+      // donde R_res = R20 / RRR asegura una meseta residual realista cerca de 0 K
+      const rrr = mat.rrr || 50;
+      const R_res = R20 / rrr;
+      const R_phonon_20 = R20 - R_res;
+      const alphaPhonon20 = mat.alpha20 * (R20 / R_phonon_20);
+      const R_phonon_T = Math.max(0, R_phonon_20 * (1 + alphaPhonon20 * (tC - T_REF_STD_C)));
+      return R_res + R_phonon_T;
+    }
+
+    function calcModule2() {
+      const mat = MATERIALS[parseInt(matSelect.value, 10) || 0];
+      const L = parseFloat(document.getElementById("mod2-l").value);
+      const aMm2 = parseFloat(document.getElementById("mod2-a-mm2").value);
+      const T0 = parseFloat(document.getElementById("mod2-t0").value);
+      const T = parseFloat(document.getElementById("mod2-t").value);
+
+      document.getElementById("mod2-t-val").textContent = `${T.toFixed(1)} °C (${(T + 273.15).toFixed(1)} K)`;
+
+      const errEl = document.getElementById("mod2-error");
+      const warnEl = document.getElementById("mod2-warning");
+      const infoEl = document.getElementById("mod2-info");
+      const outEl = document.getElementById("mod2-output");
+
+      if ([L, aMm2, T0, T].some((n) => Number.isNaN(n))) {
+        errEl.textContent = "Error: Todos los campos deben ser valores numéricos válidos.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (L <= 0 || aMm2 <= 0) {
+        errEl.textContent = "Error Físico: La longitud L y el área A deben ser estrictamente mayores a cero.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (T < ABS_ZERO_C || T0 < ABS_ZERO_C) {
+        errEl.textContent = `Error Físico: La temperatura no puede estar por debajo del Cero Absoluto (${ABS_ZERO_C} °C / 0 K).`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+
+      const A_m2 = aMm2 * 1e-6;
+      const R20 = mat.rho * (L / A_m2);
+      // Evaluar de forma consistente tanto R(T0) como R(T) sobre la misma curva física
+      const R0 = computeResistanceAtTemp(mat, R20, T0);
+      const R_T = computeResistanceAtTemp(mat, R20, T);
+      const sigma20 = 1 / mat.rho;
+      const deltaT = T - T0;
+      const tK = T + 273.15;
+
+      const warnings = [];
+      let modelDesc = "";
+
+      if (mat.type === "semiconductor") {
+        modelDesc = `<b>Modelo Intrínseco de Banda Prohibida (E<sub>g</sub> = ${mat.eg} eV):</b> <i>R(T) = R₂₀·(T₂₀/T)<sup>3/2</sup>·exp[(E<sub>g</sub> / 2k<sub>B</sub>)·(1/T − 1/T₂₀)]</i> con <i>k<sub>B</sub> = 8.617×10⁻⁵ eV/K</i>.`;
+        if (tK < 150 || (T0 + 273.15) < 150) {
+          warnings.push(`Régimen criogénico (T < 150 K): En semiconductores reales domina el congelamiento de portadores e impurezas (dopaje); la curva intrínseca se acota a T ≥ 50 K como límite inferior físico.`);
+        }
+      } else if (mat.type === "aislante") {
+        modelDesc = `<b>Modelo Dieléctrico (Aislante):</b> Resistividad volumétrica extremadamente alta (σ₂₀ = ${formatSci(sigma20)} S/m). En la práctica industrial predominan las <b>corrientes de fuga superficiales</b> y la <b>rigidez dieléctrica</b>.`;
+        if (T > 260 && mat.name.includes("Teflón")) {
+          warnings.push("Degradación Térmica: El PTFE (Teflón) comienza a descomponerse por encima de 260 °C.");
+        } else if (T > 500) {
+          warnings.push("Alta Temperatura en Aislante: A temperaturas elevadas la movilidad iónica reduce la resistividad del dieléctrico y aumenta el riesgo de ruptura térmica.");
+        }
+      } else {
+        const R_res = R20 / (mat.rrr || 50);
+        const alphaT0 = getEffectiveAlphaAtT0(mat.alpha20, T0);
+        modelDesc = `<b>Regla de Matthiessen (RRR = ${mat.rrr}):</b> <i>R(T) = R<sub>res</sub> + R<sub>fonón</sub>(T)</i> con <i>R<sub>res</sub> = ${formatSci(R_res)} Ω</i>. Coeficiente térmico ajustado a <i>T₀ = ${T0} °C</i>: <b>α(T₀) = ${formatSci(alphaT0)} K⁻¹</b> (tabulado a 20 °C: ${formatSci(mat.alpha20)} K⁻¹).`;
+        if (tK < 75) {
+          warnings.push(`Régimen criogénico (T = ${tK.toFixed(1)} K): Se congela la dispersión por fonones y predomina la meseta residual por impurezas R_res = ${formatSci(R_res)} Ω.`);
+        }
+        if (mat.tc && tK >= mat.tc) {
+          warnings.push(`Sobre Punto de Curie (T = ${tK.toFixed(1)} K ≥ T_C = ${mat.tc} K): El material pasa a fase paramagnética, eliminando la dispersión por desorden de espines.`);
+        }
+      }
+
+      if (warnings.length > 0) {
+        warnEl.textContent = "Advertencia Física: " + warnings.join(" ");
+        warnEl.classList.remove("hidden");
+      } else {
+        warnEl.classList.add("hidden");
+      }
+
+      infoEl.innerHTML = modelDesc;
+      infoEl.classList.remove("hidden");
+
+      outEl.innerHTML = `
+        <div>• Conductividad Estándar (20 °C): σ₂₀ = 1 / ρ₂₀ = <b>${formatSci(sigma20)} S/m</b> [(Ω·m)⁻¹]</div>
+        <div>• Resistencia en Ref. T₀ (${T0} °C): R(T₀) = <b>${formatSci(R0)} Ω</b></div>
+        <div>• Variación Térmica ΔT: ${T} °C − ${T0} °C = <b>${formatSci(deltaT)} °C</b> (≡ ${formatSci(deltaT)} K)</div>
+        <div>• Resistencia Operativa R(T): <b>${formatSci(R_T)} Ω</b></div>
+      `;
+
+      updateTempChart(mat, L, A_m2);
+    }
+
+    function updateTempChart(mat, L, A_m2) {
+      const R20 = mat.rho * (L / A_m2);
+      const values = CHART_TEMPS.map((t) => computeResistanceAtTemp(mat, R20, t));
+      const pointRadii = CHART_TEMPS.map((t) => (mat.tc && Math.abs((t + 273.15) - mat.tc) < 2 ? 5 : 2));
+      const pointColors = CHART_TEMPS.map((t) => (mat.tc && Math.abs((t + 273.15) - mat.tc) < 2 ? "#c084fc" : "#10b981"));
+      const yAxisType = mat.type === "semiconductor" ? "logarithmic" : "linear";
+
+      const curieNoteEl = document.getElementById("mod2-curie-note");
+      if (mat.tc) {
+        const tcC = (mat.tc - 273.15).toFixed(1);
+        curieNoteEl.innerHTML = `<b>Punto de Curie de ${mat.name}:</b> <i>T<sub>C</sub> = ${mat.tc} K (${tcC} °C)</i> destacado en púrpura dentro del rango (−273.15 °C a 900 °C). Al superar <i>T<sub>C</sub></i> se pierde el ferromagnetismo.`;
+      } else {
+        curieNoteEl.innerHTML = `<b>Nota metrológica:</b> ΔT en °C equivale numéricamente a ΔT en Kelvin ([°C⁻¹] ≡ [K⁻¹]). Al cambiar <i>T₀</i>, el modelo recalcula <i>α(T₀)</i> y conserva la meseta residual <i>R<sub>res</sub> = R₂₀ / RRR</i>.`;
+      }
+
+      // Actualizar instancia existente sin destruir/recrear el canvas
+      if (tempChart) {
+        tempChart.data.datasets[0].label = `Resistencia R(T) de ${mat.name} [Ω]`;
+        tempChart.data.datasets[0].data = values;
+        tempChart.data.datasets[0].pointRadius = pointRadii;
+        tempChart.data.datasets[0].pointBackgroundColor = pointColors;
+        if (tempChart.options.scales.y.type !== yAxisType) {
+          tempChart.options.scales.y.type = yAxisType;
+        }
+        tempChart.update("none");
+        return;
+      }
+
+      const ctx = document.getElementById("chart-temp").getContext("2d");
+      tempChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: CHART_TEMPS.map((t) => `${t}°C`),
+          datasets: [{
+            label: `Resistencia R(T) de ${mat.name} [Ω]`,
+            data: values,
+            borderColor: "#10b981",
+            backgroundColor: "rgba(16, 185, 129, 0.12)",
+            borderWidth: 2,
+            pointRadius: pointRadii,
+            pointBackgroundColor: pointColors,
+            fill: true,
+            tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          scales: {
+            x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "#1e293b" } },
+            y: {
+              type: yAxisType,
+              ticks: { color: "#94a3b8", font: { size: 10 } },
+              grid: { color: "#1e293b" }
+            }
+          },
+          plugins: { legend: { labels: { color: "#e2e8f0", font: { size: 11 } } } }
+        }
+      });
+    }
+
+    ["mod2-mat", "mod2-l", "mod2-a-mm2", "mod2-t0", "mod2-t"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcModule2);
+    });
+
+    // ==================== 5. MÓDULO 3: MAGNETISMO E HISTÉRESIS ====================
+    function toggleMod3Controls() {
+      const geom = document.getElementById("mod3-geom").value;
+      const toroidBox = document.getElementById("mod3-toroid-controls");
+      const magnetBox = document.getElementById("mod3-magnet-controls");
+
+      if (geom === "toroide") {
+        toroidBox.classList.remove("hidden");
+        magnetBox.classList.add("hidden");
+      } else {
+        toroidBox.classList.add("hidden");
+        magnetBox.classList.remove("hidden");
+        const ndInput = document.getElementById("mod3-nd");
+        if (geom === "barra" && parseFloat(ndInput.value) < 0.2) ndInput.value = "0.33";
+        if (geom === "herradura" && parseFloat(ndInput.value) > 0.25) ndInput.value = "0.12";
+      }
+    }
+
+    function drawFieldAndToroid() {
+      toggleMod3Controls();
+
+      const geom = document.getElementById("mod3-geom").value;
+      const tk = parseFloat(document.getElementById("mod3-tk").value);
+      const tc = parseFloat(document.getElementById("mod3-tc").value);
+      const curieC = parseFloat(document.getElementById("mod3-curie-c").value);
+
+      const errEl = document.getElementById("mod3-error");
+      const warnEl = document.getElementById("mod3-warning");
+      const outEl = document.getElementById("mod3-output");
+
+      if ([tk, tc, curieC].some((n) => Number.isNaN(n))) {
+        errEl.textContent = "Error: Ingrese parámetros térmicos y de Curie numéricos válidos.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (tk < 0 || tc <= 0) {
+        errEl.textContent = "Error Físico: La temperatura T debe ser ≥ 0 K y T_C debe ser > 0 K.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (curieC <= 0) {
+        errEl.textContent = "Error Físico: La constante de Curie C debe ser estrictamente positiva (> 0 K).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const warnings = [];
+      let bDisplay = 0;
+
+      if (geom === "toroide") {
+        const N = parseFloat(document.getElementById("mod3-n").value);
+        const I = parseFloat(document.getElementById("mod3-i").value);
+        const r = parseFloat(document.getElementById("mod3-r").value);
+        const aThick = parseFloat(document.getElementById("mod3-a-thick").value);
+        const mur = parseFloat(document.getElementById("mod3-mur").value);
+
+        if ([N, I, r, aThick, mur].some((n) => Number.isNaN(n)) || N <= 0 || r <= 0 || aThick <= 0 || mur <= 0) {
+          errEl.textContent = "Error Físico: N, r, espesor a y μᵣ del toroide deben ser estrictamente mayores a 0.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (aThick >= 2 * r) {
+          errEl.textContent = "Error Geométrico: El espesor radial a debe ser menor que 2r (radio interior r_int = r − a/2 > 0).";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+
+        // Regularización suave en la región crítica alrededor de T_C (sin divergencia Infinity)
+        const deltaTcCrit = 5.0; // Ancho de transición crítica por tamaño finito/anisotropía [K]
+        const chiMaxCrit = curieC / deltaTcCrit;
+        let effectiveMur = mur;
+        let curieText = "";
+
+        if (tk >= tc) {
+          // Régimen Paramagnético regularizado: χ_m = C / sqrt((T - T_C)^2 + ΔT_crit^2)
+          const chi_m = curieC / Math.hypot(tk - tc, deltaTcCrit);
+          effectiveMur = 1 + chi_m;
+          if (tk - tc < deltaTcCrit) {
+            warnings.push(`Transición Crítica (T ≈ T_C = ${tc} K): Susceptibilidad acotada suavemente (χ_max = ${formatSci(chiMaxCrit)}) por tamaño finito y anisotropía magnetocristalina.`);
+          }
+          curieText = `<div>• Régimen Paramagnético (T ≥ T_C): χₘ = C / √[(T − T_C)² + ΔT_c²] = <b>${formatSci(chi_m)}</b> → μ_eff = <b>${formatSci(effectiveMur)}</b></div>`;
+        } else {
+          // Por debajo de T_C: fase ferromagnética; en la vecindad inmediata a T_C cae suavemente hacia el pico crítico
+          const proximity = (tc - tk) / deltaTcCrit;
+          if (proximity < 1.0) {
+            effectiveMur = (1 + chiMaxCrit) + (mur - (1 + chiMaxCrit)) * proximity;
+            warnings.push(`Proximidad al Punto de Curie (T = ${tk} K cercano a T_C = ${tc} K): La permeabilidad ferromagnética decae hacia la transición crítica.`);
+          }
+          curieText = `<div>• Régimen Ferromagnético (T &lt; T_C = ${tc} K): μ_eff = <b>${formatSci(effectiveMur)}</b> (C = ${curieC} K)</div>`;
+        }
+
+        const rInt = r - aThick / 2;
+        const rExt = r + aThick / 2;
+        const mu = MU_0 * effectiveMur;
+        const H_mean = (N * I) / (2 * Math.PI * r);
+        const B_mean = mu * H_mean;
+        const B_int = mu * (N * I) / (2 * Math.PI * rInt);
+        const B_ext = mu * (N * I) / (2 * Math.PI * rExt);
+        bDisplay = B_mean;
+
+        if (aThick / r > 0.2) {
+          warnings.push(`Toroide Grueso (a/r = ${(aThick / r).toFixed(2)} > 0.20): La variación radial B(r) ∝ 1/r es significativa (B_int = ${formatSci(B_int)} T frente a B_ext = ${formatSci(B_ext)} T).`);
+        }
+        if (tk < tc && B_mean > 2.2) {
+          warnings.push(`Saturación del Núcleo (B = ${formatSci(B_mean)} T > 2.2 T): Supera la saturación típica de aceros al silicio/hierro (~2.0–2.15 T). En un núcleo real μᵣ caería no linealmente.`);
+        }
+
+        outEl.innerHTML = `
+          <div>• Geometría: <b>Toroide Devanado</b> (Ley de Ampère: ∮ H·dl = N·I)</div>
+          <div>• Permeabilidad Efectiva: μ = μ₀ · μ_eff = <b>${formatSci(mu)} H/m</b></div>
+          <div>• Campo en Radio Medio (r = ${r} m): H = <b>${formatSci(H_mean)} A/m</b> | B_med = <b>${formatSci(B_mean)} T</b></div>
+          <div>• Variación Radial B(r): B_int (r=${rInt.toFixed(3)}m) = <b>${formatSci(B_int)} T</b> | B_ext (r=${rExt.toFixed(3)}m) = <b>${formatSci(B_ext)} T</b></div>
+          ${curieText}
+        `;
+      } else {
+        // Modo Imán Permanente: Barra o Herradura
+        const br0 = parseFloat(document.getElementById("mod3-br0").value);
+        const hc0 = parseFloat(document.getElementById("mod3-hc0").value);
+        const nd = parseFloat(document.getElementById("mod3-nd").value);
+
+        if ([br0, hc0, nd].some((n) => Number.isNaN(n)) || br0 <= 0 || hc0 <= 0 || nd <= 0 || nd >= 1) {
+          errEl.textContent = "Error Físico: B_r,0 y H_c,0 deben ser > 0, y el factor desmagnetizante N_d debe estar en (0, 1).";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+
+        const m0 = br0 / MU_0;
+        document.getElementById("mod3-m0").value = (m0 / 1000).toFixed(1);
+
+        let mT = 0;
+        let hcT = 0;
+        let phaseNote = "";
+        if (tk >= tc) {
+          mT = 0;
+          hcT = 0;
+          warnings.push(`Desmagnetización Térmica Total (T = ${tk} K ≥ T_C = ${tc} K): El imán permanente pierde su magnetización espontánea al superar T_C.`);
+          phaseNote = `<div>• Estado Térmico (T ≥ T_C): <b>Desmagnetizado</b> (M(T) = 0 A/m, H_c(T) = 0 A/m).</div>`;
+        } else {
+          const factorT = Math.sqrt(Math.max(0, 1 - tk / tc));
+          mT = m0 * factorT;
+          hcT = hc0 * factorT;
+          phaseNote = `<div>• Magnetización Espontánea M(T): M₀·√(1 − T/T_C) = <b>${formatSci(mT)} A/m</b> | H_c(T) ≈ <b>${formatSci(hcT)} A/m</b></div>`;
+        }
+
+        const hDemag = -nd * mT;
+        const bInt = MU_0 * (mT + hDemag);
+        const bPoleApprox = geom === "herradura" ? bInt * 0.85 : bInt * 0.5;
+        bDisplay = bInt;
+
+        if (tk < tc && Math.abs(hDemag) > hcT) {
+          warnings.push(`Autodesmagnetización (|H_d| = ${formatSci(Math.abs(hDemag))} A/m > H_c(T) = ${formatSci(hcT)} A/m): El factor desmagnetizante N_d = ${nd} es alto respecto a la coercitividad; el imán sufre pérdida parcial de flujo.`);
+        }
+
+        outEl.innerHTML = `
+          <div>• Geometría: <b>${geom === "barra" ? "Imán Permanente de Barra" : "Imán Permanente en Herradura"}</b> (Sin devanado)</div>
+          ${phaseNote}
+          <div>• Campo Desmagnetizante Interno: H_d = −N_d · M(T) = <b>${formatSci(hDemag)} A/m</b> (N_d = ${nd})</div>
+          <div>• Inducción Interna en el Imán: B_int = μ₀·(1 − N_d)·M(T) = <b>${formatSci(bInt)} T</b></div>
+          <div>• Campo Est. en Polo / Entrehierro: B_ext ≈ <b>${formatSci(bPoleApprox)} T</b></div>
+        `;
+      }
+
+      if (warnings.length > 0) {
+        warnEl.textContent = "Advertencia Física: " + warnings.join(" ");
+        warnEl.classList.remove("hidden");
+      } else {
+        warnEl.classList.add("hidden");
+      }
+
+      // Render Canvas Vectorial
+      const canvas = document.getElementById("canvas-field");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      if (geom === "toroide") {
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 26;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 55, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#c084fc";
+        ctx.lineWidth = 2;
+        [45, 55, 65].forEach((rad) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "11px Inter";
+        ctx.fillText(`Toroide: B = ${formatSci(bDisplay)} T`, cx - 65, cy + 4);
+      } else if (geom === "barra") {
+        const activeAlpha = tk >= tc ? 0.25 : 1.0;
+        ctx.globalAlpha = activeAlpha;
+        ctx.fillStyle = "#ef4444"; ctx.fillRect(cx - 80, cy - 20, 80, 40);
+        ctx.fillStyle = "#3b82f6"; ctx.fillRect(cx, cy - 20, 80, 40);
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px Inter";
+        ctx.fillText("N", cx - 50, cy + 5); ctx.fillText("S", cx + 40, cy + 5);
+
+        if (tk < tc) {
+          ctx.strokeStyle = "#c084fc";
+          ctx.lineWidth = 1.5;
+          for (let rad = 25; rad <= 70; rad += 18) {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rad * 2, rad, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1.0;
+        if (tk >= tc) {
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "11px Inter";
+          ctx.fillText("T ≥ T_C: Material desmagnetizado", cx - 82, cy - 32);
+        }
+      } else {
+        const activeAlpha = tk >= tc ? 0.25 : 1.0;
+        ctx.globalAlpha = activeAlpha;
+        if (tk < tc) {
+          ctx.strokeStyle = "#c084fc";
+          ctx.lineWidth = 1.6;
+          [-24, -12, 0, 12, 24].forEach((offsetY) => {
+            ctx.beginPath();
+            ctx.moveTo(cx - 40, cy + offsetY);
+            ctx.quadraticCurveTo(cx, cy + offsetY * 1.35, cx + 40, cy + offsetY);
+            ctx.stroke();
+          });
+
+          ctx.strokeStyle = "rgba(192, 132, 252, 0.55)";
+          [18, 34].forEach((spread) => {
+            ctx.beginPath();
+            ctx.moveTo(cx - 60, cy - 50);
+            ctx.bezierCurveTo(cx - 60, cy - 50 - spread, cx + 60, cy - 50 - spread, cx + 60, cy - 50);
+            ctx.stroke();
+          });
+        }
+
+        ctx.fillStyle = "#ef4444"; ctx.fillRect(cx - 80, cy - 50, 40, 100);
+        ctx.fillStyle = "#3b82f6"; ctx.fillRect(cx + 40, cy - 50, 40, 100);
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px Inter";
+        ctx.fillText("N", cx - 65, cy + 5); ctx.fillText("S", cx + 55, cy + 5);
+        ctx.globalAlpha = 1.0;
+        if (tk >= tc) {
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "11px Inter";
+          ctx.fillText("T ≥ T_C: Sin campo remanente", cx - 78, cy - 60);
+        }
+      }
+
+      // Mantener sincronizada la histéresis con el estado térmico/permeabilidad
+      drawHysteresis();
+    }
+
+    // Ciclo de Histéresis B-H acoplado a T/T_C, μ_r, con curva virgen e integración fina (1000 pasos)
+    function drawHysteresis() {
+      const canvas = document.getElementById("canvas-hysteresis");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const errEl = document.getElementById("hyst-error");
+      const outEl = document.getElementById("hyst-output");
+
+      const bSat0 = parseFloat(document.getElementById("hyst-bsat").value);
+      const br0 = parseFloat(document.getElementById("hyst-br").value);
+      const hc0 = parseFloat(document.getElementById("hyst-hc").value);
+      const hMax = parseFloat(document.getElementById("hyst-hmax").value);
+
+      const tk = parseFloat(document.getElementById("mod3-tk").value);
+      const tc = parseFloat(document.getElementById("mod3-tc").value);
+      const mur = parseFloat(document.getElementById("mod3-mur").value);
+      const curieC = parseFloat(document.getElementById("mod3-curie-c").value) || 1.4;
+
+      if ([bSat0, br0, hc0, hMax].some((n) => Number.isNaN(n)) || bSat0 <= 0 || hc0 <= 0 || hMax <= 0) {
+        errEl.textContent = "Error: B_sat,0, H_c,0 y H_max deben ser mayores a 0.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (br0 <= 0 || br0 >= bSat0) {
+        errEl.textContent = "Error Físico: La remanencia saturada B_r,0 debe cumplir 0 < B_r,0 < B_sat,0.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Ejes B-H
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy);
+      ctx.moveTo(cx, 15); ctx.lineTo(cx, h - 15);
+      ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8"; ctx.font = "10px JetBrains Mono";
+      ctx.fillText("H (A/m)", w - 58, cy - 6);
+      ctx.fillText("B (T)", cx + 8, 22);
+
+      // Verificar si el material está en régimen no ferromagnético (μ_r <= 1.5) o paramagnético (T >= T_C)
+      const isNonFerro = !Number.isNaN(mur) && mur <= 1.5;
+      const isAboveCurie = !Number.isNaN(tk) && !Number.isNaN(tc) && tk >= tc;
+
+      if (isNonFerro || isAboveCurie) {
+        const effMur = isNonFerro
+          ? Math.max(0.01, mur)
+          : 1 + curieC / Math.hypot(tk - tc, 5.0);
+        const bMaxLinear = MU_0 * effMur * hMax;
+        const scaleX = (w * 0.40) / hMax;
+        const scaleY = (h * 0.36) / Math.max(bMaxLinear * 1.2, 1e-6);
+
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - hMax * scaleX, cy + bMaxLinear * scaleY);
+        ctx.lineTo(cx + hMax * scaleX, cy - bMaxLinear * scaleY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText(
+          isAboveCurie
+            ? `T ≥ T_C (${tc} K): Fase Paramagnética (sin histéresis)`
+            : `Material no ferromagnético (μᵣ = ${effMur}): Respuesta lineal`,
+          24,
+          h - 10
+        );
+
+        outEl.innerHTML = `
+          <div class="text-amber-300">• Colapso Lineal: <b>B_r = 0 T, H_c = 0 A/m</b> (${isAboveCurie ? "T ≥ T_C" : "μᵣ ≤ 1.5"})</div>
+          <div>• Respuesta Lineal: B = μ₀·μ_eff·H → B(±H_max) = <b>±${formatSci(bMaxLinear)} T</b> | Pérdidas = <b>0 J/m³</b></div>
+        `;
+        return;
+      }
+
+      // Atenuación térmica de B_sat(T), B_r(T) y H_c(T) al acercarse a T_C
+      const thermalFactor = (!Number.isNaN(tk) && !Number.isNaN(tc) && tc > 0)
+        ? Math.sqrt(Math.max(0.02, 1 - tk / tc))
+        : 1.0;
+
+      const bSat = bSat0 * thermalFactor;
+      const brInput = br0 * thermalFactor;
+      const hc = Math.max(1e-3, hc0 * thermalFactor);
+
+      // Calibración de pendiente k del lazo mayor: B_major(0) = bSat * tanh(k * hc) = brInput
+      const ratioBr = Math.min(0.98, Math.max(0.02, brInput / bSat));
+      const k = Math.atanh(ratioBr) / hc;
+
+      const fUpRaw = (H) => bSat * Math.tanh(k * (H - hc));
+      const fDownRaw = (H) => bSat * Math.tanh(k * (H + hc));
+
+      const bTip = 0.5 * (fDownRaw(hMax) - fUpRaw(-hMax));
+      const dPlus = bTip - fUpRaw(hMax);
+      const dMinus = -bTip - fUpRaw(-hMax);
+
+      const bAsc = (H) => {
+        const u = (H + hMax) / (2 * hMax);
+        return fUpRaw(H) + (1 - u) * dMinus + u * dPlus;
+      };
+      const bDesc = (H) => -bAsc(-H);
+
+      const bVirgin = (H) => {
+        const u = H / hMax;
+        const raw = bSat * Math.tanh(k * H);
+        const rawTip = bSat * Math.tanh(k * hMax);
+        return raw + u * (bTip - rawTip);
+      };
+
+      const scaleX = (w * 0.40) / hMax;
+      const scaleY = (h * 0.38) / Math.max(bSat0 * 0.35, bTip * 1.15);
+
+      // Integración numérica fina con 1000 pasos por rama mediante regla del trapecio
+      const steps = 1000;
+      const hArr = new Float64Array(steps + 1);
+      const bAscArr = new Float64Array(steps + 1);
+      const bDescArr = new Float64Array(steps + 1);
+
+      for (let i = 0; i <= steps; i++) {
+        const H = -hMax + (i / steps) * (2 * hMax);
+        hArr[i] = H;
+        bAscArr[i] = bAsc(H);
+        bDescArr[i] = bDesc(H);
+      }
+
+      let areaLoss = 0;
+      for (let i = 0; i < steps; i++) {
+        const dH = hArr[i + 1] - hArr[i];
+        const diff1 = Math.max(0, bDescArr[i] - bAscArr[i]);
+        const diff2 = Math.max(0, bDescArr[i + 1] - bAscArr[i + 1]);
+        areaLoss += 0.5 * (diff1 + diff2) * dH;
+      }
+
+      // Relleno translúcido del área de pérdidas
+      ctx.fillStyle = "rgba(192, 132, 252, 0.10)";
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const px = cx + hArr[i] * scaleX;
+        const py = cy - bDescArr[i] * scaleY;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const px = cx + hArr[i] * scaleX;
+        const py = cy - bAscArr[i] * scaleY;
+        ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Curva Virgen (punteada esmeralda)
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const H = (i / 120) * hMax;
+        const B = bVirgin(H);
+        const px = cx + H * scaleX;
+        const py = cy - B * scaleY;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Ramas Descendente y Ascendente
+      const drawArrayBranch = (arr, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const px = cx + hArr[i] * scaleX;
+          const py = cy - arr[i] * scaleY;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      };
+
+      drawArrayBranch(bDescArr, "#c084fc");
+      drawArrayBranch(bAscArr, "#f472b6");
+
+      const brLoop = bDesc(0);
+      const isMajorLoop = hMax >= 1.5 * hc;
+
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath(); ctx.arc(cx, cy - brLoop * scaleY, 3.8, 0, Math.PI * 2); ctx.fill();
+
+      if (isMajorLoop) {
+        ctx.beginPath(); ctx.arc(cx - hc * scaleX, cy, 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText(`+B_r (${brLoop.toFixed(2)} T)`, cx + 6, cy - brLoop * scaleY + 3);
+        ctx.fillText(`-H_c`, cx - hc * scaleX - 24, cy - 6);
+      } else {
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText(`Lazo menor (B_r = ${brLoop.toFixed(2)} T)`, cx + 6, cy - brLoop * scaleY + 3);
+      }
+
+      ctx.fillStyle = "#34d399";
+      ctx.fillText("--- Curva inicial (virgen)", 24, h - 10);
+
+      outEl.innerHTML = `
+        <div>• Régimen: <b>${isMajorLoop ? "Lazo Mayor" : "Lazo Menor"}</b> (T/T_C = ${(tk / tc).toFixed(2)}) | Vértice: (±${formatSci(hMax)} A/m, ±${bTip.toFixed(3)} T)</div>
+        <div>• Pérdidas por Histéresis (∮ B dH, 1000 pasos): <b class="text-purple-300">${formatSci(areaLoss)} J/m³</b> por ciclo</div>
+      `;
+    }
+
+    ["mod3-geom", "mod3-n", "mod3-i", "mod3-r", "mod3-a-thick", "mod3-mur", "mod3-br0", "mod3-hc0", "mod3-nd", "mod3-tk", "mod3-tc", "mod3-curie-c"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", drawFieldAndToroid);
+    });
+    ["hyst-bsat", "hyst-br", "hyst-hc", "hyst-hmax"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", drawHysteresis);
+    });
+
+    // ==================== 6. BASE DE DATOS DE MATERIALES ====================
+    const dbTbody = document.getElementById("db-tbody");
+    const dbFilter = document.getElementById("db-filter");
+    const dbSearch = document.getElementById("db-search");
+
+    function loadMaterialIntoSimulators(matIndex) {
+      const mat = MATERIALS[matIndex];
+      if (!mat) return;
+
+      // Sincronizar Módulo 1
+      mod1MatSelect.value = String(matIndex);
+      document.getElementById("calc-rho").value = String(mat.rho);
+      document.getElementById("calc-n").value = String(mat.n);
+      calcModule1();
+
+      // Sincronizar Módulo 2
+      matSelect.value = String(matIndex);
+      calcModule2();
+
+      // Sincronizar Módulo 3 inicializando a temperatura ambiente (293.15 K) donde μ_r tabulada es válida
+      document.getElementById("mod3-mur").value = String(mat.mur);
+      document.getElementById("mod3-tk").value = "293.15";
+      if (mat.tc) {
+        document.getElementById("mod3-tc").value = String(mat.tc);
+        document.getElementById("mod3-curie-c").value = String(mat.curieC || 1.4);
+      }
+      if (mat.hyst) {
+        document.getElementById("hyst-bsat").value = String(mat.hyst.bSat);
+        document.getElementById("hyst-br").value = String(mat.hyst.br);
+        document.getElementById("hyst-hc").value = String(mat.hyst.hc);
+        document.getElementById("hyst-hmax").value = String(Math.max(400, mat.hyst.hc * 5));
+        document.getElementById("mod3-br0").value = String(mat.hyst.br);
+        document.getElementById("mod3-hc0").value = String(mat.hyst.hc);
+      }
+      drawFieldAndToroid();
+
+      // Cambiar a pestaña de Módulo 2
+      tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === "mod2"));
+      contents.forEach((sec) => sec.classList.toggle("hidden", sec.id !== "tab-mod2"));
+    }
+
+    window.loadMaterialIntoSimulators = loadMaterialIntoSimulators;
+
+    function renderMaterialsTable() {
+      const filter = dbFilter.value;
+      const search = dbSearch.value.toLowerCase();
+
+      const filtered = MATERIALS.map((m, idx) => ({ ...m, idx })).filter((m) => {
+        const matchCat = filter === "all" || m.type === filter;
+        const matchSearch = m.name.toLowerCase().includes(search) || m.use.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      dbTbody.innerHTML = filtered.map((m) => {
+        let thermalParam = "N/A";
+        if (m.type === "semiconductor") {
+          thermalParam = `E_g = ${m.eg} eV`;
+        } else if (m.type === "conductor" || m.type === "ferromagnetico") {
+          thermalParam = `α₂₀=${formatSci(m.alpha20)} | RRR=${m.rrr}`;
+        } else if (m.type === "aislante") {
+          thermalParam = `E_gap ≈ ${m.eg} eV`;
+        }
+
+        const magInfo = m.tc
+          ? `T_C=${m.tc}K | C=${m.curieC}K | B_sat=${m.hyst ? m.hyst.bSat + "T" : "—"}`
+          : "No ferromagnético";
+
+        return `
+          <tr class="hover:bg-slate-900/60 transition">
+            <td class="py-3 px-3 font-semibold text-white">${m.name}</td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[10px] ${getBadgeClass(m.type)}">${m.type}</span></td>
+            <td class="py-3 px-3">${formatSci(m.rho)}</td>
+            <td class="py-3 px-3">${thermalParam}</td>
+            <td class="py-3 px-3 font-bold ${m.mur > 100 ? 'text-purple-400' : 'text-slate-300'}">${m.mur.toLocaleString()}</td>
+            <td class="py-3 px-3">${magInfo}</td>
+            <td class="py-3 px-3 font-sans text-slate-300">${m.use}</td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="loadMaterialIntoSimulators(${m.idx})" class="px-2.5 py-1 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white font-sans text-[11px] font-medium transition whitespace-nowrap">
+                Usar en simuladores
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function getBadgeClass(type) {
+      switch (type) {
+        case "conductor": return "bg-cyan-950 text-cyan-300 border border-cyan-800";
+        case "semiconductor": return "bg-amber-950 text-amber-300 border border-amber-800";
+        case "aislante": return "bg-slate-800 text-slate-400 border border-slate-700";
+        case "ferromagnetico": return "bg-purple-950 text-purple-300 border border-purple-800";
+        default: return "bg-slate-800 text-slate-300";
+      }
+    }
+
+    dbFilter.addEventListener("change", renderMaterialsTable);
+    dbSearch.addEventListener("input", renderMaterialsTable);
+
+    // ==================== 7. INICIALIZACIÓN GLOBAL ====================
+    window.onload = function() {
+      calcModule1();
+      updateDriftStateFromInputs();
+      initDriftCanvas();
+      if (!driftRafStarted) {
+        driftRafStarted = true;
+        requestAnimationFrame(driftRenderLoop);
+      }
+      calcModule2();
+      drawFieldAndToroid();
+      renderMaterialsTable();
+
+      window.addEventListener("resize", () => {
+        initDriftCanvas();
+        drawFieldAndToroid();
+      });
+    };
+  </script>
+</body>
+</html>
